@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8>
+<style>
+*{user-select:none;-webkit-user-select:none}
+body{margin:0;overflow:hidden;background:#081120;color:#ffe9b8;font:1.55vw Georgia;text-shadow:0 2px 6px #051223}
+canvas,#shade{position:absolute;inset:0;width:100%;height:100%}
+#shade{pointer-events:none;background:radial-gradient(ellipse at center,transparent 42%,#04112c33 72%,#02091fb0 100%),linear-gradient(#030d2480,transparent 22%,transparent 80%,#030d24aa)}
+header{position:absolute;left:4%;top:7%;pointer-events:none}
+#brand,small{font:500 .84vw -apple-system;letter-spacing:.28vw;color:#ffda8a}
+#title{margin-top:.45vw;letter-spacing:.07vw;font-size:2.55vw;color:#fff4db}
+#score{position:absolute;right:4%;top:8%;letter-spacing:.2vw}
+#score:before{content:'✦';color:#ffbf40;margin-right:.8vw;text-shadow:0 0 16px gold}
+#tip{position:absolute;width:100%;bottom:6%;text-align:center;pointer-events:none;font-size:1.33vw;letter-spacing:.055vw;color:#fff5da}
+#menu{position:absolute;bottom:5%;right:4%;cursor:pointer;color:#ffdf98;font:1vw -apple-system;letter-spacing:.15vw;padding:.5vw}
+#panel{position:absolute;inset:0;display:none;place-items:center;background:#041226b8;backdrop-filter:blur(8px)}
+article{width:37vw;text-align:center}h1{font-weight:400}p{line-height:1.7;font-size:1.4vw;color:#fff6e2}button{background:none;color:#ffd483;font:1.5vw Georgia;padding:1vw 1.6vw;border:none;cursor:pointer}button:hover{color:white}
+</style>
+<canvas id="world"></canvas><div id="shade"></div><header><div id="brand"></div><div id="title"></div></header><div id="score"></div><div id="tip"></div><div id="menu" onclick="help()">☰　ESC</div><div id="panel"></div><span hidden id="sound"></span>
+<script>onerror=(m,s,l,c,e)=>{window.stats=String(m)+' '+l+' '+e?.stack;document.getElementById('tip').textContent=m}</script><script src="world.js"></script>
