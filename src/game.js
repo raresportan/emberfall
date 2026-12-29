@@ -266,13 +266,32 @@ function solve(p=pos){
  }
 }
 function xy(i){return [(i%n-Math.floor(i/n))*72,(i%n+Math.floor(i/n)-n+1)*36]}
+const browserSaveKey='astra-games/emberfall/garden'
+const browserPlay=location.protocol==='http:'||location.protocol==='https:'
+
+function loadGarden(){
+ let saved=Number(window.savedGarden??0)
+ if(browserPlay){
+  try{saved=Number(localStorage.getItem(browserSaveKey))}catch{}
+ }
+ return Number.isInteger(saved)&&saved>=0&&saved<maps.length?saved:0
+}
+
+function saveGarden(garden){
+ const native=window.webkit?.messageHandlers?.save
+ if(native)native.postMessage(garden)
+ else if(browserPlay){
+  try{localStorage.setItem(browserSaveKey,String(garden))}catch{}
+ }
+}
+
 function start(l){
  if(tiles&&!window.tick)screenEl.animate([{opacity:.28},{opacity:1}],{duration:480});
  birth=-10;level=l;n=maps[l].length;tiles=maps[l].join('').split('').map(v=>v==='.'?null:v)
  pos=tiles.indexOf('S');end=tiles.indexOf('E');embers=tiles.flatMap((v,i)=>v==='F'?[i]:[])
  path=[pos];motion=null;advice=hover=-1;won=false;particles=[];zoom=5.75/(n+.5)
  $('panel').style.display='none';$('brand').textContent='EMBERFALL   /   0'+(l+1)+'   ·   08';$('title').textContent=names[l]
- build();window.webkit?.messageHandlers?.save?.postMessage(l)
+ build();saveGarden(l)
  statusText()
 }
 function left(){return embers.filter(i=>!path.includes(i)).length}
@@ -442,4 +461,4 @@ function post(){
 
 Object.assign(window,{start,help,resume,mute,testGame})
 window.onresize=resize;resize();landscape();fox()
-start(Number(window.savedGarden??0));frame(performance.now())
+start(loadGarden());frame(performance.now())

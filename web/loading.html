@@ -1,0 +1,65 @@
+<style>
+#game-loading {
+  --load-background: radial-gradient(ellipse at 50% 43%, #25253f, #081120 72%);
+  --load-text: #fff0c8;
+}
+#game-loading .load-art {
+  position: relative;
+  width: 84px;
+  height: 72px;
+  background: radial-gradient(ellipse at 50% 53%, #df6e3d42, transparent 70%);
+}
+#game-loading .load-art i {
+  position: absolute;
+  left: 36px;
+  top: 28px;
+  width: 12px;
+  height: 12px;
+  color: #ffe7a4;
+  background: currentColor;
+  box-shadow: 0 0 16px 3px #f3924b;
+  animation: emberfall-rise 1.65s ease-in-out infinite;
+}
+#game-loading .load-art i:nth-child(2) { left: 19px; top: 41px; scale: .54; animation-delay: -.6s; }
+#game-loading .load-art i:nth-child(3) { left: 54px; top: 46px; scale: .43; animation-delay: -1.05s; }
+@keyframes emberfall-rise {
+  0%, 100% { transform: translateY(7px) rotate(45deg); opacity: .48; }
+  55% { transform: translateY(-13px) rotate(45deg); opacity: 1; }
+}
+#game-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 24px;
+  padding: 24px;
+  background: var(--load-background);
+  color: var(--load-text);
+  text-align: center;
+  font: 1.15rem/1.35 Georgia, serif;
+  letter-spacing: .035em;
+}
+#game-loading p { margin: 0; }
+#game-loading button {
+  padding: .5em 1.1em;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+#game-loading.load-failed .load-art { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  #game-loading .load-art,
+  #game-loading .load-art i { animation: none; }
+}
+</style>
+<div id="game-loading">
+  <div class="load-art" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p role="status">Loading Emberfall…</p>
+  <button type="button" hidden>Retry</button>
+</div>
+<script defer src="loading.js"></script>

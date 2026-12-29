@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8>
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Emberfall</title>
 <style>
 *{user-select:none;-webkit-user-select:none}
 body{margin:0;overflow:hidden;background:#081120;color:#ffe9b8;font:1.55vw Georgia;text-shadow:0 2px 6px #051223}
@@ -14,5 +14,6 @@ header{position:absolute;left:4%;top:7%;pointer-events:none}
 #panel{position:absolute;inset:0;display:none;place-items:center;background:#041226b8;backdrop-filter:blur(8px)}
 article{width:37vw;text-align:center}h1{font-weight:400}p{line-height:1.7;font-size:1.4vw;color:#fff6e2}button{background:none;color:#ffd483;font:1.5vw Georgia;padding:1vw 1.6vw;border:none;cursor:pointer}button:hover{color:white}
 </style>
+<!-- browser-loading-screen -->
 <canvas id="world"></canvas><div id="shade"></div><header><div id="brand"></div><div id="title"></div></header><div id="score"></div><div id="tip"></div><div id="menu" onclick="help()">☰　ESC</div><div id="panel"></div><span hidden id="sound"></span>
-<script>onerror=(m,s,l,c,e)=>{window.stats=String(m)+' '+l+' '+e?.stack;document.getElementById('tip').textContent=m}</script><script src="world.js"></script>
+<script>onerror=(m,s,l,c,e)=>{window.stats=window.report=String(m)+' '+l+' '+e?.stack;document.getElementById('tip').textContent=m}</script><script src="world.js"></script>
